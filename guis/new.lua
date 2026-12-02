@@ -312,10 +312,17 @@ end
 
 local function downloadFile(path, func)
 	if not isfile(path) then
-		createDownloader(path)
-		local suc, res = pcall(function()
-			return game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('newvape/profiles/commit.txt')..'/'..select(1, path:gsub('newvape/', '')), true)
+		createDownloader(path) -- omit this line in loader.lua, it has no downloader
+		local suc, res, finished
+		task.spawn(function()
+			suc, res = pcall(function()
+				return game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('newvape/profiles/commit.txt')..'/'..select(1, path:gsub('newvape/', '')), true)
+			end)
+			finished = true
 		end)
+		while not finished do
+			task.wait()
+		end
 		if not suc or res == '404: Not Found' then
 			error(res)
 		end
