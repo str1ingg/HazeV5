@@ -1,8 +1,8 @@
-local haze = shared.haze
+local vape = shared.vape
 local loadstring = function(...)
 	local res, err = loadstring(...)
-	if err and haze then
-		haze:CreateNotification('Haze', 'Failed to load : '..err, 30, 'alert')
+	if err and vape then
+		vape:CreateNotification('Vape', 'Failed to load : '..err, 30, 'alert')
 	end
 	return res
 end
@@ -15,29 +15,29 @@ end
 local function downloadFile(path, func)
 	if not isfile(path) then
 		local suc, res = pcall(function()
-			return game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('hazev5/profiles/commit.txt')..'/'..select(1, path:gsub('hazev5/', '')), true)
+			return game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('newvape/profiles/commit.txt')..'/'..select(1, path:gsub('newvape/', '')), true)
 		end)
 		if not suc or res == '404: Not Found' then
 			error(res)
 		end
 		if path:find('.lua') then
-			res = '--This watermark is used to delete the file if its cached, remove it to make the file persist after haze updates.\n'..res
+			res = '--This watermark is used to delete the file if its cached, remove it to make the file persist after vape updates.\n'..res
 		end
 		writefile(path, res)
 	end
 	return (func or readfile)(path)
 end
 
-haze.Place = 5938036553
-if isfile('hazev5/games/'..haze.Place..'.lua') then
-	loadstring(readfile('hazev5/games/'..haze.Place..'.lua'), 'bedwars')()
+vape.Place = 5938036553
+if isfile('newvape/games/'..vape.Place..'.lua') then
+	loadstring(readfile('newvape/games/'..vape.Place..'.lua'), 'bedwars')()
 else
-	if not shared.HazeDeveloper then
+	if not shared.VapeDeveloper then
 		local suc, res = pcall(function()
-			return game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('hazev5/profiles/commit.txt')..'/games/'..haze.Place..'.lua', true)
+			return game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('newvape/profiles/commit.txt')..'/games/'..vape.Place..'.lua', true)
 		end)
 		if suc and res ~= '404: Not Found' then
-			loadstring(downloadFile('hazev5/games/'..haze.Place..'.lua'), 'bedwars')()
+			loadstring(downloadFile('newvape/games/'..vape.Place..'.lua'), 'bedwars')()
 		end
 	end
 end

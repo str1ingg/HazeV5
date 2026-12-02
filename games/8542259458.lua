@@ -13,8 +13,8 @@ local coreGui = cloneref(game:GetService('CoreGui'))
 local gameCamera = workspace.CurrentCamera
 local lplr = playersService.LocalPlayer
 
-local haze = shared.haze
-local sessioninfo = haze.Libraries.sessioninfo
+local vape = shared.vape
+local sessioninfo = vape.Libraries.sessioninfo
 
 run(function()
 	local kills = sessioninfo:AddItem('Kills')

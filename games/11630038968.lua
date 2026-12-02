@@ -9,10 +9,10 @@ local runService = cloneref(game:GetService('RunService'))
 
 local gameCamera = workspace.CurrentCamera
 local lplr = playersService.LocalPlayer
-local haze = shared.haze
-local entitylib = haze.Libraries.entity
-local targetinfo = haze.Libraries.targetinfo
-local prediction = haze.Libraries.prediction
+local vape = shared.vape
+local entitylib = vape.Libraries.entity
+local targetinfo = vape.Libraries.targetinfo
+local prediction = vape.Libraries.prediction
 
 local bd = {}
 local store = {
@@ -25,7 +25,7 @@ local function getTool()
 end
 
 local function notif(...)
-	return haze:CreateNotification(...)
+	return vape:CreateNotification(...)
 end
 
 local function parsePositions(v, func)
@@ -70,13 +70,13 @@ run(function()
 
 	task.spawn(function()
 		local map = workspace:WaitForChild('Map', 99999)
-		if map and haze.Loaded ~= nil then
-			haze:Clean(map.DescendantAdded:Connect(function(v)
+		if map and vape.Loaded ~= nil then
+			vape:Clean(map.DescendantAdded:Connect(function(v)
 				parsePositions(v, function(pos)
 					store.blocks[pos] = v
 				end)
 			end))
-			haze:Clean(map.DescendantRemoving:Connect(function(v)
+			vape:Clean(map.DescendantRemoving:Connect(function(v)
 				parsePositions(v, function(pos)
 					if store.blocks[pos] == v then
 						store.blocks[pos] = nil
@@ -93,20 +93,20 @@ run(function()
 		end
 	end)
 
-	haze:Clean(function()
+	vape:Clean(function()
 		table.clear(store.blocks)
 		table.clear(store)
 	end)
 end)
 
 for _, v in {'Reach', 'SilentAim', 'Disabler', 'HitBoxes', 'MurderMystery', 'AutoRejoin'} do
-	haze:Remove(v)
+	vape:Remove(v)
 end
 run(function()
 	local AutoClicker
 	local CPS
 	
-	AutoClicker = haze.Categories.Combat:CreateModule({
+	AutoClicker = vape.Categories.Combat:CreateModule({
 		Name = 'AutoClicker',
 		Function = function(callback)
 			if callback then
@@ -133,7 +133,7 @@ end)
 run(function()
 	local old
 	
-	haze.Categories.Combat:CreateModule({
+	vape.Categories.Combat:CreateModule({
 		Name = 'Reach',
 		Function = function(callback)
 			if callback then
@@ -174,7 +174,7 @@ run(function()
 		return applyKnockback(velo, ...)
 	end
 	
-	Velocity = haze.Categories.Combat:CreateModule({
+	Velocity = vape.Categories.Combat:CreateModule({
 		Name = 'Velocity',
 		Function = function(callback)
 			if callback then
@@ -217,7 +217,7 @@ end)
 run(function()
 	local old
 	
-	haze.Categories.Blatant:CreateModule({
+	vape.Categories.Blatant:CreateModule({
 		Name = 'Criticals',
 		Function = function(callback)
 			if callback then 
@@ -240,7 +240,7 @@ end)
 run(function()
 	local old
 	
-	haze.Categories.Blatant:CreateModule({
+	vape.Categories.Blatant:CreateModule({
 		Name = 'InvMove',
 		Function = function(callback)
 			if callback then
@@ -293,7 +293,7 @@ run(function()
 		return getTool()
 	end
 	
-	Killaura = haze.Categories.Blatant:CreateModule({
+	Killaura = vape.Categories.Blatant:CreateModule({
 		Name = 'Killaura',
 		Function = function(callback)
 			if callback then
@@ -343,11 +343,11 @@ run(function()
 									SwingDelay = tick() + 0.25
 									entitylib.character.Humanoid.Animator:LoadAnimation(tool.Animations.Swing):Play()
 	
-									if haze.ThreadFix then
+									if vape.ThreadFix then
 										setthreadidentity(2)
 									end
 									bd.ViewmodelController:PlayAnimation(tool.Name)
-									if haze.ThreadFix then
+									if vape.ThreadFix then
 										setthreadidentity(8)
 									end
 								end
@@ -461,7 +461,7 @@ run(function()
 					box.Size = Vector3.new(3, 5, 3)
 					box.CFrame = CFrame.new(0, -0.5, 0)
 					box.ZIndex = 0
-					box.Parent = haze.gui
+					box.Parent = vape.gui
 					Boxes[i] = box
 				end
 			else
@@ -593,7 +593,7 @@ end)
 run(function()
 	local old
 	
-	haze.Categories.Blatant:CreateModule({
+	vape.Categories.Blatant:CreateModule({
 		Name = 'NoFall',
 		Function = function(callback)
 			if callback then 
@@ -610,7 +610,7 @@ end)
 run(function()
 	local old
 	
-	haze.Categories.Blatant:CreateModule({
+	vape.Categories.Blatant:CreateModule({
 		Name = 'NoSlowdown',
 		Function = function(callback)
 			local func = debug.getproto(bd.MovementController.KnitStart, 5)
@@ -659,7 +659,7 @@ run(function()
 		return old(...)
 	end
 	
-	local ProjectileAimbot = haze.Categories.Blatant:CreateModule({
+	local ProjectileAimbot = vape.Categories.Blatant:CreateModule({
 		Name = 'ProjectileAimbot',
 		Function = function(callback)
 			if callback then
@@ -689,7 +689,7 @@ run(function()
 	local AutoPlay
 	local Delay
 	
-	AutoPlay = haze.Categories.Utility:CreateModule({
+	AutoPlay = vape.Categories.Utility:CreateModule({
 		Name = 'AutoPlay',
 		Function = function(callback)
 			if callback then
@@ -794,7 +794,7 @@ run(function()
 		end
 	end
 	
-	Scaffold = haze.Categories.Utility:CreateModule({
+	Scaffold = vape.Categories.Utility:CreateModule({
 		Name = 'Scaffold',
 		Function = function(callback)
 			if callback then
@@ -959,7 +959,7 @@ run(function()
 		return shop, items, upgrades
 	end
 	
-	AutoBuy = haze.Categories.Inventory:CreateModule({
+	AutoBuy = vape.Categories.Inventory:CreateModule({
 		Name = 'AutoBuy',
 		Function = function(callback)
 			if callback then
@@ -1097,7 +1097,7 @@ run(function()
 		end
 	end
 	
-	Breaker = haze.Categories.Minigames:CreateModule({
+	Breaker = vape.Categories.Minigames:CreateModule({
 		Name = 'Breaker',
 		Function = function(callback)
 			if callback then

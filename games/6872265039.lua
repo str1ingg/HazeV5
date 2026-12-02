@@ -6,13 +6,13 @@ local replicatedStorage = cloneref(game:GetService('ReplicatedStorage'))
 local inputService = cloneref(game:GetService('UserInputService'))
 
 local lplr = playersService.LocalPlayer
-local haze = shared.haze
-local entitylib = haze.Libraries.entity
-local sessioninfo = haze.Libraries.sessioninfo
+local vape = shared.vape
+local entitylib = vape.Libraries.entity
+local sessioninfo = vape.Libraries.sessioninfo
 local bedwars = {}
 
 local function notif(...)
-	return haze:CreateNotification(...)
+	return vape:CreateNotification(...)
 end
 
 run(function()
@@ -49,14 +49,14 @@ run(function()
 	local wins = sessioninfo:AddItem('Wins')
 	local games = sessioninfo:AddItem('Games')
 
-	haze:Clean(function()
+	vape:Clean(function()
 		table.clear(bedwars)
 	end)
 end)
 
-for _, v in haze.Modules do
+for _, v in vape.Modules do
 	if v.Category == 'Combat' or v.Category == 'Minigames' then
-		haze:Remove(i)
+		vape:Remove(i)
 	end
 end
 
@@ -64,7 +64,7 @@ run(function()
 	local Sprint
 	local old
 	
-	Sprint = haze.Categories.Combat:CreateModule({
+	Sprint = vape.Categories.Combat:CreateModule({
 		Name = 'Sprint',
 		Function = function(callback)
 			if callback then
@@ -90,7 +90,7 @@ end)
 run(function()
 	local AutoGamble
 	
-	AutoGamble = haze.Categories.Minigames:CreateModule({
+	AutoGamble = vape.Categories.Minigames:CreateModule({
 		Name = 'AutoGamble',
 		Function = function(callback)
 			if callback then

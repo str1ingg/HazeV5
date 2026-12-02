@@ -4,7 +4,7 @@ end
 local cloneref = cloneref or function(obj)
 	return obj
 end
-local hazeEvents = setmetatable({}, {
+local vapeEvents = setmetatable({}, {
 	__index = function(self, index)
 		self[index] = Instance.new('BindableEvent')
 		return self[index]
@@ -24,16 +24,16 @@ local gameCamera = workspace.CurrentCamera
 local lplr = playersService.LocalPlayer
 local assetfunction = getcustomasset
 
-local haze = shared.haze
-local entitylib = haze.Libraries.entity
-local targetinfo = haze.Libraries.targetinfo
-local sessioninfo = haze.Libraries.sessioninfo
-local uipallet = haze.Libraries.uipallet
-local tween = haze.Libraries.tween
-local color = haze.Libraries.color
-local whitelist = haze.Libraries.whitelist
-local prediction = haze.Libraries.prediction
-local getcustomasset = haze.Libraries.getcustomasset
+local vape = shared.vape
+local entitylib = vape.Libraries.entity
+local targetinfo = vape.Libraries.targetinfo
+local sessioninfo = vape.Libraries.sessioninfo
+local uipallet = vape.Libraries.uipallet
+local tween = vape.Libraries.tween
+local color = vape.Libraries.color
+local whitelist = vape.Libraries.whitelist
+local prediction = vape.Libraries.prediction
+local getcustomasset = vape.Libraries.getcustomasset
 
 local skywars, remotes = {}, {}
 local store = {
@@ -125,10 +125,10 @@ local function getPickaxe()
 end
 
 local function isFriend(plr, recolor)
-	if haze.Categories.Friends.Options['Use friends'].Enabled then
-		local friend = table.find(haze.Categories.Friends.ListEnabled, plr.Name) and true
+	if vape.Categories.Friends.Options['Use friends'].Enabled then
+		local friend = table.find(vape.Categories.Friends.ListEnabled, plr.Name) and true
 		if recolor then
-			friend = friend and haze.Categories.Friends.Options['Recolor visuals'].Enabled
+			friend = friend and vape.Categories.Friends.Options['Recolor visuals'].Enabled
 		end
 		return friend
 	end
@@ -136,11 +136,11 @@ local function isFriend(plr, recolor)
 end
 
 local function isTarget(plr)
-	return table.find(haze.Categories.Targets.ListEnabled, plr.Name) and true
+	return table.find(vape.Categories.Targets.ListEnabled, plr.Name) and true
 end
 
 local function notif(...)
-	return haze:CreateNotification(...)
+	return vape:CreateNotification(...)
 end
 
 local function parsePositions(v, func)
@@ -263,9 +263,9 @@ run(function()
 
 	entitylib.getEntityColor = function(ent)
 		ent = ent.Player
-		if not (ent and haze.Categories.Main.Options['Use team color'].Enabled) then return end
+		if not (ent and vape.Categories.Main.Options['Use team color'].Enabled) then return end
 		if isFriend(ent, true) then
-			return Color3.fromHSV(haze.Categories.Friends.Options['Friends color'].Hue, haze.Categories.Friends.Options['Friends color'].Sat, haze.Categories.Friends.Options['Friends color'].Value)
+			return Color3.fromHSV(vape.Categories.Friends.Options['Friends color'].Hue, vape.Categories.Friends.Options['Friends color'].Sat, vape.Categories.Friends.Options['Friends color'].Value)
 		end
 		return skywars.TeamController:getTeamColour(ent:GetAttribute('TeamId'))
 	end
@@ -330,7 +330,7 @@ run(function()
 
 	local function updateStore(newStore, oldStore)
 		if newStore.GameCurrency ~= oldStore.GameCurrency then
-			hazeEvents.CurrencyChange:Fire(table.clone(newStore.GameCurrency.Quantities))
+			vapeEvents.CurrencyChange:Fire(table.clone(newStore.GameCurrency.Quantities))
 		end
 
 		if newStore.ActiveSlot ~= oldStore.ActiveSlot then
@@ -344,7 +344,7 @@ run(function()
 			store.hand = store.hand and skywars.ItemMeta[store.hand.Type] or {}
 			store.tools.sword = getSword()
 			store.tools.pickaxe = getPickaxe()
-			hazeEvents.InventoryAmountChanged:Fire()
+			vapeEvents.InventoryAmountChanged:Fire()
 		end
 
 		if oldStore.Profile and oldStore.Profile.WasTeleporting and newStore.Profile.Stats ~= oldStore.Profile.Stats then
@@ -367,15 +367,15 @@ run(function()
 				entitylib.character.GroundPosition = entitylib.character.Humanoid.FloorMaterial ~= Enum.Material.Air and entitylib.character.RootPart.Position or entitylib.character.GroundPosition
 			end
 			task.wait()
-		until haze.Loaded == nil
+		until vape.Loaded == nil
 	end)
 
-	haze:Clean(workspace.BlockContainer.DescendantAdded:Connect(function(v)
+	vape:Clean(workspace.BlockContainer.DescendantAdded:Connect(function(v)
 		parsePositions(v, function(pos)
 			store.blocks[pos] = v
 		end)
 	end))
-	haze:Clean(workspace.BlockContainer.DescendantRemoving:Connect(function(v)
+	vape:Clean(workspace.BlockContainer.DescendantRemoving:Connect(function(v)
 		parsePositions(v, function(pos)
 			store.blocks[pos] = nil
 		end)
@@ -386,13 +386,13 @@ run(function()
 		end)
 	end
 
-	haze:Clean(function()
-		for _, v in hazeEvents do
+	vape:Clean(function()
+		for _, v in vapeEvents do
 			v:Destroy()
 		end
 		table.clear(ControllerTable)
 		table.clear(RemoteTable)
-		table.clear(hazeEvents)
+		table.clear(vapeEvents)
 		table.clear(skywars)
 		table.clear(store.blocks)
 		table.clear(store)
@@ -402,7 +402,7 @@ run(function()
 end)
 
 for _, v in {'Reach', 'TriggerBot', 'Disabler', 'SilentAim', 'AutoRejoin', 'Rejoin', 'ServerHop', 'MurderMystery'} do
-	haze:Remove(v)
+	vape:Remove(v)
 end
 run(function()
 	local AutoClicker
@@ -433,7 +433,7 @@ run(function()
 		end)
 	end
 	
-	AutoClicker = haze.Categories.Combat:CreateModule({
+	AutoClicker = vape.Categories.Combat:CreateModule({
 		Name = 'AutoClicker',
 		Function = function(callback)
 			if callback then
@@ -480,7 +480,7 @@ run(function()
 	local Sprint
 	local old
 	
-	Sprint = haze.Categories.Combat:CreateModule({
+	Sprint = vape.Categories.Combat:CreateModule({
 		Name = 'Sprint',
 		Function = function(callback)
 			if callback then
@@ -538,7 +538,7 @@ run(function()
 		return old(velo, ...)
 	end
 	
-	Velocity = haze.Categories.Combat:CreateModule({
+	Velocity = vape.Categories.Combat:CreateModule({
 		Name = 'Velocity',
 		Function = function(callback)
 			if callback then
@@ -597,7 +597,7 @@ run(function()
 		return mag
 	end
 	
-	AntiFall = haze.Categories.Blatant:CreateModule({
+	AntiFall = vape.Categories.Blatant:CreateModule({
 		Name = 'AntiFall',
 		Function = function(callback)
 			if callback then
@@ -670,7 +670,7 @@ run(function()
 	local InvMove
 	local old
 	
-	InvMove = haze.Categories.Blatant:CreateModule({
+	InvMove = vape.Categories.Blatant:CreateModule({
 		Name = 'InvMove',
 		Function = function(callback)
 			if callback then
@@ -709,7 +709,7 @@ run(function()
 	local AnimTween
 	local Attacking
 	local Particles, Boxes = {}, {}
-	local anims, armC0 = haze.Libraries.auraanims
+	local anims, armC0 = vape.Libraries.auraanims
 	
 	local function getAttackData()
 		if Mouse.Enabled then
@@ -719,7 +719,7 @@ run(function()
 		return (not Limit.Enabled) and store.tools.sword or store.hand
 	end
 	
-	Killaura = haze.Categories.Blatant:CreateModule({
+	Killaura = vape.Categories.Blatant:CreateModule({
 		Name = 'Killaura',
 		Function = function(callback)
 			if callback then
@@ -806,7 +806,7 @@ run(function()
 					end
 	
 					Attacking = #attacked > 0
-					if Attacking and haze.ThreadFix then
+					if Attacking and vape.ThreadFix then
 						setthreadidentity(8)
 					end
 	
@@ -878,7 +878,7 @@ run(function()
 					box.Size = Vector3.new(3, 5, 3)
 					box.CFrame = CFrame.new(0, -0.5, 0)
 					box.ZIndex = 0
-					box.Parent = haze.gui
+					box.Parent = vape.gui
 					Boxes[i] = box
 				end
 			else
@@ -1034,7 +1034,7 @@ run(function()
 	local NoFall
 	local rayCheck = RaycastParams.new()
 	
-	NoFall = haze.Categories.Blatant:CreateModule({
+	NoFall = vape.Categories.Blatant:CreateModule({
 		Name = 'NoFall',
 		Function = function(callback)
 			if callback then
@@ -1064,7 +1064,7 @@ end)
 run(function()
 	local old, old2
 	
-	haze.Categories.Blatant:CreateModule({
+	vape.Categories.Blatant:CreateModule({
 		Name = 'NoSlowdown',
 		Function = function(callback)
 			if callback then
@@ -1129,7 +1129,7 @@ run(function()
 		return old(...)
 	end
 	
-	local ProjectileAimbot = haze.Categories.Blatant:CreateModule({
+	local ProjectileAimbot = vape.Categories.Blatant:CreateModule({
 		Name = 'ProjectileAimbot',
 		Function = function(callback)
 			if callback then 
@@ -1180,7 +1180,7 @@ run(function()
 		return items
 	end
 	
-	ProjectileAura = haze.Categories.Blatant:CreateModule({
+	ProjectileAura = vape.Categories.Blatant:CreateModule({
 		Name = 'ProjectileAura',
 		Function = function(callback)
 			if callback then
@@ -1318,7 +1318,7 @@ run(function()
 		end
 	end
 	
-	Scaffold = haze.Categories.Utility:CreateModule({
+	Scaffold = vape.Categories.Utility:CreateModule({
 		Name = 'Scaffold',
 		Function = function(callback)
 			if callback then
@@ -1386,7 +1386,7 @@ run(function()
 	local Open
 	local Delay = {}
 	
-	ChestSteal = haze.Categories.World:CreateModule({
+	ChestSteal = vape.Categories.World:CreateModule({
 		Name = 'ChestSteal',
 		Function = function(callback)
 			if callback then
@@ -1472,11 +1472,11 @@ run(function()
 		end
 	end
 	
-	AutoBuy = haze.Categories.Inventory:CreateModule({
+	AutoBuy = vape.Categories.Inventory:CreateModule({
 		Name = 'AutoBuy',
 		Function = function(callback)
 			if callback then
-				AutoBuy:Clean(hazeEvents.CurrencyChange.Event:Connect(buyCheck))
+				AutoBuy:Clean(vapeEvents.CurrencyChange.Event:Connect(buyCheck))
 				buyCheck(table.clone(skywars.Store:getState().GameCurrency.Quantities))
 			end
 		end,
@@ -1550,11 +1550,11 @@ run(function()
 		end
 	end
 	
-	AutoConsume = haze.Categories.Inventory:CreateModule({
+	AutoConsume = vape.Categories.Inventory:CreateModule({
 		Name = 'AutoConsume',
 		Function = function(callback)
 			if callback then
-				AutoConsume:Clean(hazeEvents.InventoryAmountChanged.Event:Connect(consumeCheck))
+				AutoConsume:Clean(vapeEvents.InventoryAmountChanged.Event:Connect(consumeCheck))
 				AutoConsume:Clean(lplr:GetAttributeChangedSignal('Shield'):Connect(consumeCheck))
 				consumeCheck()
 			end
@@ -1612,7 +1612,7 @@ run(function()
 						Size = UDim2.new(1, 89, 1, 52),
 						Position = UDim2.fromOffset(-48, -31),
 						BackgroundTransparency = 1,
-						Image = getcustomasset('hazev5/assets/new/blur.png'),
+						Image = getcustomasset('newvape/assets/new/blur.png'),
 						ScaleType = Enum.ScaleType.Slice,
 						SliceCenter = Rect.new(52, 31, 261, 502)
 					}),
@@ -1673,7 +1673,7 @@ run(function()
 		end)
 	end
 	
-	Breaker = haze.Categories.Minigames:CreateModule({
+	Breaker = vape.Categories.Minigames:CreateModule({
 		Name = 'Breaker',
 		Function = function(callback)
 			if callback then
@@ -1754,20 +1754,20 @@ run(function()
 		end))
 	end
 	
-	Viewmodel = haze.Legit:CreateModule({
+	Viewmodel = vape.Legit:CreateModule({
 		Name = 'Viewmodel',
 		Function = function(callback)
 			if callback then 
 				ViewmodelMotor = Instance.new('Motor6D')
-				haze:Clean(ViewmodelMotor)
-				haze:Clean(runService.RenderStepped:Connect(function()
+				vape:Clean(ViewmodelMotor)
+				vape:Clean(runService.RenderStepped:Connect(function()
 					if ViewmodelTool then 
 						local dcf = ((CFrame.new(2.06, -2.44, -2.24) * CFrame.new(0.6, -0.2, -0.6)) * CFrame.Angles(math.rad(99), math.rad(2), math.rad(-4))) * ViewmodelMotor.C0
 						local offsetcf = (CFrame.new(0, -0.15, -1.56) * CFrame.Angles(math.rad(-90), math.rad(-90), 0))
 						ViewmodelTool.CFrame = ((gameCamera.CFrame * dcf) * offsetcf)
 					end
 				end))
-				haze:Clean(entitylib.Events.LocalAdded:Connect(newCharacter))
+				vape:Clean(entitylib.Events.LocalAdded:Connect(newCharacter))
 				if entitylib.isAlive then 
 					newCharacter(entitylib.character) 
 				end

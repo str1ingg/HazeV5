@@ -1,5 +1,5 @@
 repeat task.wait() until game:IsLoaded()
-if shared.haze then shared.haze:Uninject() end
+if shared.vape then shared.vape:Uninject() end
 
 -- why do exploits fail to implement anything correctly? Is it really that hard?
 if identifyexecutor then
@@ -8,11 +8,11 @@ if identifyexecutor then
 	end
 end
 
-local haze
+local vape
 local loadstring = function(...)
 	local res, err = loadstring(...)
-	if err and haze then
-		haze:CreateNotification('Haze', 'Failed to load : '..err, 30, 'alert')
+	if err and vape then
+		vape:CreateNotification('Vape', 'Failed to load : '..err, 30, 'alert')
 	end
 	return res
 end
@@ -31,13 +31,13 @@ local playersService = cloneref(game:GetService('Players'))
 local function downloadFile(path, func)
 	if not isfile(path) then
 		local suc, res = pcall(function()
-			return game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('hazev5/profiles/commit.txt')..'/'..select(1, path:gsub('hazev5/', '')), true)
+			return game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('newvape/profiles/commit.txt')..'/'..select(1, path:gsub('newvape/', '')), true)
 		end)
 		if not suc or res == '404: Not Found' then
 			error(res)
 		end
 		if path:find('.lua') then
-			res = '--This watermark is used to delete the file if its cached, remove it to make the file persist after haze updates.\n'..res
+			res = '--This watermark is used to delete the file if its cached, remove it to make the file persist after vape updates.\n'..res
 		end
 		writefile(path, res)
 	end
@@ -45,73 +45,73 @@ local function downloadFile(path, func)
 end
 
 local function finishLoading()
-	haze.Init = nil
-	haze:Load()
+	vape.Init = nil
+	vape:Load()
 	task.spawn(function()
 		repeat
-			haze:Save()
+			vape:Save()
 			task.wait(10)
-		until not haze.Loaded
+		until not vape.Loaded
 	end)
 
 	local teleportedServers
-	haze:Clean(playersService.LocalPlayer.OnTeleport:Connect(function()
-		if (not teleportedServers) and (not shared.HazeIndependent) then
+	vape:Clean(playersService.LocalPlayer.OnTeleport:Connect(function()
+		if (not teleportedServers) and (not shared.VapeIndependent) then
 			teleportedServers = true
 			local teleportScript = [[
-				shared.hazereload = true
-				if shared.HazeDeveloper then
-					loadstring(readfile('hazev5/loader.lua'), 'loader')()
+				shared.vapereload = true
+				if shared.VapeDeveloper then
+					loadstring(readfile('newvape/loader.lua'), 'loader')()
 				else
-					loadstring(game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('hazev5/profiles/commit.txt')..'/loader.lua', true), 'loader')()
+					loadstring(game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('newvape/profiles/commit.txt')..'/loader.lua', true), 'loader')()
 				end
 			]]
-			if shared.HazeDeveloper then
-				teleportScript = 'shared.HazeDeveloper = true\n'..teleportScript
+			if shared.VapeDeveloper then
+				teleportScript = 'shared.VapeDeveloper = true\n'..teleportScript
 			end
-			if shared.HazeCustomProfile then
-				teleportScript = 'shared.HazeCustomProfile = "'..shared.HazeCustomProfile..'"\n'..teleportScript
+			if shared.VapeCustomProfile then
+				teleportScript = 'shared.VapeCustomProfile = "'..shared.VapeCustomProfile..'"\n'..teleportScript
 			end
-			haze:Save()
+			vape:Save()
 			queue_on_teleport(teleportScript)
 		end
 	end))
 
-	if not shared.hazereload then
-		if not haze.Categories then return end
-		if haze.Categories.Main.Options['GUI bind indicator'].Enabled then
-			haze:CreateNotification('Finished Loading', haze.HazeButton and 'Press the button in the top right to open GUI' or 'Press '..table.concat(haze.Keybind, ' + '):upper()..' to open GUI', 5)
+	if not shared.vapereload then
+		if not vape.Categories then return end
+		if vape.Categories.Main.Options['GUI bind indicator'].Enabled then
+			vape:CreateNotification('Finished Loading', vape.VapeButton and 'Press the button in the top right to open GUI' or 'Press '..table.concat(vape.Keybind, ' + '):upper()..' to open GUI', 5)
 		end
 	end
 end
 
-if not isfile('hazev5/profiles/gui.txt') then
-	writefile('hazev5/profiles/gui.txt', 'new')
+if not isfile('newvape/profiles/gui.txt') then
+	writefile('newvape/profiles/gui.txt', 'new')
 end
-local gui = readfile('hazev5/profiles/gui.txt')
+local gui = readfile('newvape/profiles/gui.txt')
 
-if not isfolder('hazev5/assets/'..gui) then
-	makefolder('hazev5/assets/'..gui)
+if not isfolder('newvape/assets/'..gui) then
+	makefolder('newvape/assets/'..gui)
 end
-haze = loadstring(downloadFile('hazev5/guis/'..gui..'.lua'), 'gui')()
-shared.haze = haze
+vape = loadstring(downloadFile('newvape/guis/'..gui..'.lua'), 'gui')()
+shared.vape = vape
 
-if not shared.HazeIndependent then
-	loadstring(downloadFile('hazev5/games/universal.lua'), 'universal')()
-	if isfile('hazev5/games/'..game.PlaceId..'.lua') then
-		loadstring(readfile('hazev5/games/'..game.PlaceId..'.lua'), tostring(game.PlaceId))(...)
+if not shared.VapeIndependent then
+	loadstring(downloadFile('newvape/games/universal.lua'), 'universal')()
+	if isfile('newvape/games/'..game.PlaceId..'.lua') then
+		loadstring(readfile('newvape/games/'..game.PlaceId..'.lua'), tostring(game.PlaceId))(...)
 	else
-		if not shared.HazeDeveloper then
+		if not shared.VapeDeveloper then
 			local suc, res = pcall(function()
-				return game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('hazev5/profiles/commit.txt')..'/games/'..game.PlaceId..'.lua', true)
+				return game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('newvape/profiles/commit.txt')..'/games/'..game.PlaceId..'.lua', true)
 			end)
 			if suc and res ~= '404: Not Found' then
-				loadstring(downloadFile('hazev5/games/'..game.PlaceId..'.lua'), tostring(game.PlaceId))(...)
+				loadstring(downloadFile('newvape/games/'..game.PlaceId..'.lua'), tostring(game.PlaceId))(...)
 			end
 		end
 	end
 	finishLoading()
 else
-	haze.Init = finishLoading
-	return haze
+	vape.Init = finishLoading
+	return vape
 end
