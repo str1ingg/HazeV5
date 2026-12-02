@@ -310,19 +310,23 @@ local function createMobileButton(buttonapi, position)
 	buttonapi.Bind = {Button = button}
 end
 
+local function runAsync(fn, ...)
+	local done, out
+	task.spawn(function()
+		local ok, res = pcall(fn, ...)
+		out = ok and res or nil
+		done = true
+	end)
+	while not done do
+		task.wait()
+	end
+	return out
+end
+
 local function downloadFile(path, func)
 	if not isfile(path) then
-		createDownloader(path) -- omit this line in loader.lua, it has no downloader
-		local suc, res, finished
-		task.spawn(function()
-			suc, res = pcall(function()
-				return game:HttpGet('https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('newvape/profiles/commit.txt')..'/'..select(1, path:gsub('newvape/', '')), true)
-			end)
-			finished = true
-		end)
-		while not finished do
-			task.wait()
-		end
+		createDownloader(path)
+		local suc, res = runAsync(game.HttpGet, game, 'https://raw.githubusercontent.com/str1ingg/HazeV5/'..readfile('newvape/profiles/commit.txt')..'/'..select(1, path:gsub('newvape/', '')), true)
 		if not suc or res == '404: Not Found' then
 			error(res)
 		end
@@ -331,7 +335,7 @@ local function downloadFile(path, func)
 		end
 		writefile(path, res)
 	end
-	return (func or readfile)(path)
+	return runAsync(func or readfile, path)
 end
 
 getcustomasset = not inputService.TouchEnabled and assetfunction and function(path)
